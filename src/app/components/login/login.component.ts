@@ -44,13 +44,16 @@ export class LoginComponent implements OnInit {
         next: (res) => {
           console.log(res.message);
           this.loginForm.reset();
-          this.auth.storeToken(res.accessToken);
-          this.auth.storeRefreshToken(res.refreshToken);
+          this.auth.storeToken(res.token);
+          // Assuming refreshToken is also in res, or remove if not
+          // this.auth.storeRefreshToken(res.refreshToken);
           const tokenPayload = this.auth.decodedToken();
-          // this.userStore.setFullNameForStore(tokenPayload.name);
-          // this.userStore.setRoleForStore(tokenPayload.role);
+          this.userStore.setFullNameForStore(res.user.fullName);
+          this.userStore.setRoleForStore(res.user.role);
+          // Store user details in localStorage
+          localStorage.setItem('user', JSON.stringify(res.user));
           // this.toast.success({ detail: "SUCCESS", summary: res.message, duration: 5000 });
-          this.router.navigate(['dashboard'])
+          this.router.navigate(['/home'])
         },
         error: (err) => {
           // this.toast.error({ detail: "ERROR", summary: "Something when wrong!", duration: 5000 });

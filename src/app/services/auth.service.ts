@@ -27,6 +27,18 @@ export class AuthService {
     this.router.navigate(['login'])
   }
 
+  forgotPassword(email: string) {
+    return this.http.post(`${this.baseUrl}forgot-password`, { email });
+  }
+
+  resetPassword(email: string, token: string, newPassword: string) {
+    return this.http.post(`${this.baseUrl}reset-password`, {
+      email,
+      token,
+      newPassword
+    });
+  }
+
   storeToken(tokenValue: string) {
     localStorage.setItem('token', tokenValue)
   }

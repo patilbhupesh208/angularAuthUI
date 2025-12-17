@@ -1,53 +1,161 @@
-<div class="outer">
-    <div class="container">
-        <div class="row">
-            <div class="offset-md-2 col-lg-5 col-md-7 offset-lg-4 offset-md-3">
-                <div class="panel border bg-white">
-                    <div class="panel-heading">
-                        <h3 class="pt-3 font-weight-bold">Sign Up</h3>
-                    </div>
-                    <div class="panel-body p-3">
-                        <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
-                            <div class="form-group pt-3">
-                                <div class="input-field"
-                                    [class.error]="signUpForm.controls['fullName'].dirty && signUpForm.hasError('required','fullName')">
-                                    <span class="fa fa-user p-2"></span> <input formControlName="fullName" type="text"
-                                        placeholder="First Name">
-                                </div>
-                            </div>
-                            <small
-                                *ngIf="signUpForm.controls['fullName'].dirty && signUpForm.hasError('required','fullName')"
-                                class="text-danger">*First Name is required*</small>
-                            <div class="form-group pt-3">
-                                <div class="input-field"
-                                    [class.error]="signUpForm.controls['email'].dirty && signUpForm.hasError('required','email')">
-                                    <span class="fa fa-user p-2"></span> <input formControlName="email" type="text"
-                                        placeholder="Email">
-                                </div>
-                            </div>
-                            <small *ngIf="signUpForm.controls['email'].dirty && signUpForm.hasError('required','email')"
-                                class="text-danger">*Email is required*</small>
-                            <div class="form-group pt-3">
-                                <div class="input-field"
-                                    [class.error]="signUpForm.controls['password'].dirty && signUpForm.hasError('required','password')">
-                                    <span class="fa fa-lock px-2"></span> <input formControlName="password"
-                                        [type]="type" placeholder="Password"> <button (click)="hideShowPass()"
-                                        type="button" class="bg-white text-muted"> <span class="fa {{eyeIcon}}"></span>
-                                    </button>
-                                </div>
-                            </div>
-                            <small
-                                *ngIf="signUpForm.controls['password'].dirty && signUpForm.hasError('required','password')"
-                                class="text-danger">*Password is required*</small>
-
-                            <button type="submit" class="btn btn-primary btn-block mt-4 w-100">Signup</button>
-                            <div class="text-center pt-4 text-muted">Already have an account? <a id="forgot"
-                                    routerLink="/login" href="#">Login</a> </div>
-                        </form>
-                    </div>
-
-                </div>
+<div class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        <!-- Header Section -->
+        <div class="text-center">
+            <div class="mx-auto h-16 w-16 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full flex items-center justify-center shadow-lg">
+                <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                </svg>
             </div>
+            <h2 class="mt-6 text-3xl font-bold text-gray-900 sm:text-4xl">
+                Join us today
+            </h2>
+            <p class="mt-2 text-sm text-gray-600 sm:text-base">
+                Create your account and start your journey
+            </p>
+        </div>
+
+        <!-- Form Section -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-gray-200/50 p-8">
+            <form class="space-y-6" [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+                <!-- Full Name Field -->
+                <div class="space-y-2">
+                    <label for="fullName" class="block text-sm font-medium text-gray-700">
+                        Full Name
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <input id="fullName" formControlName="fullName" type="text" required
+                            class="block w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ease-in-out hover:border-gray-400"
+                            placeholder="Enter your full name"
+                            [class.border-red-500]="signUpForm.controls['fullName'].dirty && signUpForm.hasError('required','fullName')"
+                            [class.focus:ring-red-500]="signUpForm.controls['fullName'].dirty && signUpForm.hasError('required','fullName')">
+                    </div>
+                    <div *ngIf="signUpForm.controls['fullName'].dirty && signUpForm.hasError('required','fullName')"
+                        class="flex items-center space-x-1 text-red-600 text-sm">
+                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Full Name is required</span>
+                    </div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="space-y-2">
+                    <label for="email" class="block text-sm font-medium text-gray-700">
+                        Email address
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                        </div>
+                        <input id="email" formControlName="email" type="email" required
+                            class="block w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ease-in-out hover:border-gray-400"
+                            placeholder="Enter your email"
+                            [class.border-red-500]="signUpForm.controls['email'].dirty && signUpForm.hasError('required','email')"
+                            [class.focus:ring-red-500]="signUpForm.controls['email'].dirty && signUpForm.hasError('required','email')">
+                    </div>
+                    <div *ngIf="signUpForm.controls['email'].dirty && signUpForm.hasError('required','email')"
+                        class="flex items-center space-x-1 text-red-600 text-sm">
+                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Email is required</span>
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="space-y-2">
+                    <label for="password" class="block text-sm font-medium text-gray-700">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <input id="password" formControlName="password" [type]="type" required
+                            class="block w-full pl-12 pr-12 py-3 border border-gray-300 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ease-in-out hover:border-gray-400"
+                            placeholder="Create a password"
+                            [class.border-red-500]="signUpForm.controls['password'].dirty && signUpForm.hasError('required','password')"
+                            [class.focus:ring-red-500]="signUpForm.controls['password'].dirty && signUpForm.hasError('required','password')">
+                        <button type="button" (click)="hideShowPass()"
+                            class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path *ngIf="isText" fill-rule="evenodd"
+                                    d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 101.414-1.414l-1.473-1.473A10.014 10.014 0 0019.542 10C18.268 5.943 14.478 3 10 3a9.958 9.958 0 00-4.512 1.074l-1.78-1.78zm4.261 4.26l1.514 1.515a2.003 2.003 0 012.45 2.45l1.514 1.514a4 4 0 00-5.478-5.478z"
+                                    clip-rule="evenodd"></path>
+                                <path *ngIf="!isText" d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                                <path *ngIf="!isText" fill-rule="evenodd"
+                                    d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div *ngIf="signUpForm.controls['password'].dirty && signUpForm.hasError('required','password')"
+                        class="flex items-center space-x-1 text-red-600 text-sm">
+                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Password is required</span>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="flex items-start">
+                    <div class="flex items-center h-5">
+                        <input id="terms" name="terms" type="checkbox" required
+                            class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded transition-colors duration-200">
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <label for="terms" class="text-gray-700">
+                            I agree to the
+                            <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors duration-200">Terms and Conditions</a>
+                            and
+                            <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors duration-200">Privacy Policy</a>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit"
+                        class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transform transition-all duration-200 ease-in-out hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl"
+                        [disabled]="signUpForm.invalid"
+                        [class.opacity-50]="signUpForm.invalid"
+                        [class.cursor-not-allowed]="signUpForm.invalid">
+                        <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                            <svg class="h-5 w-5 text-indigo-500 group-hover:text-indigo-400 transition-colors duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </span>
+                        Create Account
+                    </button>
+                </div>
+
+                <!-- Login Link -->
+                <div class="text-center">
+                    <p class="text-sm text-gray-600">
+                        Already have an account?
+                        <a routerLink="/login" class="font-semibold text-indigo-600 hover:text-indigo-500 transition-colors duration-200">
+                            Sign in here
+                        </a>
+                    </p>
+                </div>
+            </form>
         </div>
     </div>
 </div>
